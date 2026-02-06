@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -22,6 +23,10 @@ public class PlayerMovement : MonoBehaviour
         if (movement.magnitude > 0)
             Time.timeScale = 1f;      // time moves
         else
-            Time.timeScale = 0f;   // time almost frozen (not 0!)
+            Time.timeScale = 0f;   // time frozen 
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 }
